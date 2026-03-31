@@ -1,0 +1,17 @@
+services:
+  nginx-proxy:
+    image: nginx:latest
+    container_name: global-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./conf:/etc/nginx/conf.d:ro
+      - ./certs:/etc/nginx/certs:ro
+    networks:
+      - web-proxy # This tells the SERVICE to use the network
+
+networks:
+  web-proxy:
+    external: true # This tells COMPOSE the network already exists
+
